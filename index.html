@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+           * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: #333333;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: 85%;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        img {
+            background-color: #f4f4f4;
+            border: 1px dashed #cccccc;
+            object-fit: cover;
+            display: block;
+        }
+
+            header {
+            border-bottom: 1px solid #eeeeee;
+            padding: 15px 0;
+        }
+
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 35px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .logo img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+            font-size: 15px;
+            color: #555;
+        }
+
+        .nav-links a:hover {
+            color: #000;
+            font-weight: bold;
+        }
+           .slider {
+            width: 100%;
+            height: 400px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .slider img {
+            width: 100%;
+            height: 100%;
+        }
+         .about-section {
+            padding: 60px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .about-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text h2 {
+            font-size: 26px;
+            margin-bottom: 15px;
+            color: #222;
+        }
+
+        .about-text p {
+            color: #666;
+            font-size: 15px;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        .read-more {
+            display: block;
+            text-align: left;
+            color: #888;
+            font-size: 14px;
+        }
+
+        .about-image {
+            flex: 1;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 260px;
+            border-radius: 6px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 26px;
+            margin-bottom: 40px;
+            color: #222;
+        }
+         .services-section {
+            padding: 60px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .service-card {
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            overflow: hidden;
+            text-align: center;
+            background: #fff;
+        }
+
+        .service-card img {
+            width: 100%;
+            height: 170px;
+            border: none;
+            border-bottom: 1px solid #eee;
+        }
+
+        .service-card h3 {
+            padding: 15px;
+            font-size: 18px;
+            color: #333;
+        }
+          .video-section {
+            padding: 60px 0;
+            border-bottom: 1px solid #e0e0e0;
+            text-align: center;
+        }
+
+        .video-box {
+            width: 75%;
+            max-width: 700px;
+            height: 360px;
+            margin: 0 auto;
+            border: 1px solid #cccccc;
+            background-color: #f9f9f9;
+        }
+
+        .video-box iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+            .products-section {
+            padding: 60px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+
+        .product-card {
+            text-align: center;
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 160px;
+            border-radius: 4px;
+            margin-bottom: 12px;
+        }
+
+        .product-card h3 {
+            font-size: 15px;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .product-card .price {
+            font-size: 13px;
+            color: #888;
+        }
+         .faq-section {
+            padding: 60px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .faq-list {
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid #e0e0e0;
+            padding: 18px 0;
+        }
+
+        .faq-item:first-child {
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .faq-question {
+            font-weight: bold;
+            font-size: 16px;
+            color: #333;
+            cursor: pointer;
+            padding-right: 12px;
+            border-right: 3px solid #333;
+        }
+
+        .faq-answer {
+            margin-top: 12px;
+            padding-right: 15px;
+            color: #666;
+            font-size: 14px;
+        }
+         footer {
+            padding: 50px 0;
+            background-color: #fafafa;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .footer-col h3 {
+            font-size: 18px;
+            margin-bottom: 18px;
+            color: #222;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .social-icons a {
+            width: 32px;
+            height: 32px;
+            background-color: #222;
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .navbar, .about-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            .services-grid, .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .video-box {
+                width: 100%;
+            }
+        }
+
+    </style>
+
+</head>
+<body>
+   
+    <header>
+        <div class="container navbar">
+            <div class="logo">
+                <img src="تنزيل.jfif" alt="الشعار">
+                <span>آفاق للإبداع</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#">الرئيسية</a></li>
+                <li><a href="#about">من نحن</a></li>
+                <li><a href="#services">خدماتنا</a></li>
+                <li><a href="#products">منتجاتنا</a></li>
+                <li><a href="#faq">الأسئلة الشائعة</a></li>
+                <li><a href="#contact">اتصل بنا</a></li>
+                <li><a href="login.html">الانتقال الى تسجيل الدخول </a></li>
+            </ul>
+        </div>
+    </header>
+
+    <section class="slider">
+        <img src="1.jfif" alt="صورة العرض الرئيسية">
+    </section>
+
+    <section id="about" class="about-section">
+        <div class="container about-content">
+            <div class="about-text">
+                <h2>نبذة</h2>
+                <p>
+في آفاق للإبداع، نؤمن بأن كل فكرة مميزة تستحق أن ترى النور بأبهى صورة. نجمع بين الشغف والخبرة لتقديم حلول إبداعية متكاملة ترتقي بمشاريعكم وتمنحها حضوراً استثنائياً في سوق العمل. نعمل معاً بروح الفريق الواحد لتحويل 
+رؤاكم الطموحة إلى واقع ملموس يصنع الفارق ويترك أثراً مستداماً.
+                </p>
+                <a href="#" class="read-more">اقرأ المزيد</a>
+            </div>
+            <div class="about-image">
+                <img src="images2.jfif" alt="صورة نبذة عنا">
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="services-section">
+        <div class="container">
+            <h2 class="section-title">خدماتنا</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <img src="images5.jfif" alt="دعم وإرشاد">
+                    <h3>دعم وإرشاد</h3>
+                </div>
+                <div class="service-card">
+                    <img src="images4.jfif" alt="تصميم وتطوير">
+                    <h3>تصميم وتطوير</h3>
+                </div>
+                <div class="service-card">
+                    <img src="images3.jfif" alt="استشارات أعمال">
+                    <h3>استشارات أعمال</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="video-section">
+        <div class="container">
+            <h2 class="section-title">فيديو تعريفي</h2>
+            <div class="video-box">
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/JlD3WzIU93g?si=a5hVXet7ZrxE3FGO" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+        </div>
+    </section>
+             <section id="products" class="products-section">
+        <div class="container">
+            <h2 class="section-title">منتجاتنا</h2>
+            <div class="products-grid">
+                <div class="product-card">
+                    <img src="images 1.jfif"alt="مصباح مكتب ذكي">
+                    <h3>مصباح مكتب ذكي</h3>
+                    <span class="price">سعر 50$</span>
+                </div>
+                <div class="product-card">
+                    <img src="images2 2.jfif" alt="شاحن لاسلكي متعدد">
+                    <h3>شاحن لاسلكي متعدد</h3>
+                    <span class="price">سعر 50$</span>
+                </div>
+                <div class="product-card">
+                    <img src="images33.jfif" alt="دفتر ملاحظات جلدي فاخر">
+                    <h3>دفتر ملاحظات جلدي فاخر</h3>
+                    <span class="price">سعر 30$</span>
+                </div>
+                <div class="product-card">
+                    <img src="images44.jfif" alt="كوب سيراميك حافظ للحرارة">
+                    <h3>كوب سيراميك حافظ للحرارة</h3>
+                    <span class="price">سعر 50$</span>
+                </div>
+                <div class="product-card">
+                    <img src="images55.jfif" alt="مكبر صوت بلوتوث محمول">
+                    <h3>مكبر صوت بلوتوث محمول</h3>
+                    <span class="price">سعر 50$</span>
+                </div>
+                <div class="product-card">
+                    <img src="66.jfif" alt="حافظة مياه فولاذية">
+                    <h3>حافظة مياه فولاذية</h3>
+                    <span class="price">سعر 30$</span>
+                </div>
+                <div class="product-card">
+                    <img src="images77.jfif" alt="حقيبة قماشية صديقة للبيئة">
+                    <h3>حقيبة قماشية صديقة للبيئة</h3>
+                    <span class="price">سعر 30$</span>
+                </div>
+                <div class="product-card">
+                    <img src="images88.jfif" alt="لوحة مفاتيح لاسلكية">
+                    <h3>لوحة مفاتيح لاسلكية</h3>
+                    <span class="price">سعر 30$</span>
+                </div>
+            </div>
+        </div>
+    </section>
+      <section id="faq" class="faq-section">
+        <div class="container">
+            <h2 class="section-title">الأسئلة الشائعة</h2>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <div class="faq-question">ما هي طرق الدفع المتاحة في المتجر؟</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">كم تستغرق عملية شحن وتوصيل الطلبات؟</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">هل تتوفر كفالة أو ضمان على المنتجات؟</div>
+                    <div class="faq-answer">
+                        نعم، جميع منتجاتنا تأتي بضمان جودة لمدة عام كامل ضد العيوب المصنعية، مع إمكانية الاستبدال أو الاسترجاع خلال 14 يوماً من تاريخ الاستلام وفق الشروط.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+      <footer id="contact">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <h3>اتصل بنا</h3>
+                <ul>
+                    <li>📍 الخليل</li>
+                    <li>📞 0593890626</li>
+                    <li>✉️ 262890@ppu.edu.ps</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>روابط مفيدة</h3>
+                <ul>
+                    <li><a href="#">سياسة الخصوصية</a></li>
+                    <li><a href="#">الشروط والأحكام</a></li>
+                    <li><a href="#">المدونة</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>تواصل معنا</h3>
+                <div class="social-icons">
+                    <a href="#" title="فيسبوك">f</a>
+                    <a href="#" title="واتساب">w</a>
+                    <a href="#" title="يوتيوب">▶</a>
+                    <a href="#" title="انستغرام">📷</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
